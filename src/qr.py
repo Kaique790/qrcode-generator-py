@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify, send_file
 import io
-from utils import gerar_qrcode_sem_logo
+from src.utils import gerar_qrcode_sem_logo
 
 qr = Blueprint("qr", __name__)
 
