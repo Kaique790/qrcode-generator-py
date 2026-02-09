@@ -88,3 +88,14 @@ def gerar_qrcode_sem_logo(url, color, bg):
 def base64_para_imagem(b64_string):
     bytes_decoded = base64.b64decode(b64_string)
     return Image.open(io.BytesIO(bytes_decoded)).convert("RGBA")
+
+
+def imagem_para_base64(img: Image.Image, format: str = "PNG") -> str:
+    buffer = io.BytesIO()
+    img.save(buffer, format=format)
+    buffer.seek(0)
+
+    img_bytes = buffer.read()
+    img_base64 = base64.b64encode(img_bytes).decode("utf-8")
+
+    return img_base64

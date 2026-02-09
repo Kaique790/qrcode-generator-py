@@ -2,7 +2,8 @@ from flask import Blueprint, request, jsonify, send_file
 import io
 from utils import (
     gerar_qrcode_com_logo,
-    base64_para_imagem
+    base64_para_imagem,
+    imagem_para_base64
 )
 
 qr_logo = Blueprint("qr_logo", __name__)
@@ -55,4 +56,8 @@ def qrcode_logo():
     img.save(buffer, format="PNG")
     buffer.seek(0)
 
-    return send_file(buffer, mimetype="image/png")
+    img_base64 = imagem_para_base64(img)
+
+    return jsonify({
+        "image_base64": img_base64
+    })
